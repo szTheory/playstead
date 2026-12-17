@@ -2,24 +2,19 @@
 
 ## Established playable fixture
 
-**AerevenAdvance** is the owner-supplied, already approved homebrew GBA fixture. Reuse it for applicable playable-game, persistent-save, recovery, integration, and smoke journeys. The owner reaffirmed this choice on 2026-09-27. A new test profile or a restore containing only synthetic QA sentinels does not require the owner to pick a new game.
+**AerevenAdvance** is the approved homebrew GBA fixture, supplied locally and never committed. Reuse it for applicable playable-game, persistent-save, recovery, integration, and smoke journeys. A new test profile or a restore containing only synthetic QA sentinels does not require picking a new game.
 
 The private local registry is `.local/test-fixtures/aerevenadvance.json`, relative to `playstead-mac`. It is ignored by Git and mode 600 inside mode-700 directories. It records the existing local ROM and recorded persistent-save sources and their verified identities. Treat sources as immutable; use isolated working copies and production data paths. Registry absence or staleness calls for discovery using the evidence below before asking the owner for files. Do not publish paths, hashes, ROM/save bytes, credentials, CA material, or native captures in execution receipts.
 
 The saved fixture uses a battery `.sav`. Emulator save states are a separate capability. A fresh AerevenAdvance run shows New game; Continue appears after persistent progress exists. Match the intended game's asset identity and save lineage explicitly; a first-row selector or a save belonging to another game cannot establish this fixture's recovery.
 
-### Existing evidence to consult
+### Earlier evidence
 
-- `.planning/notes/2026-09-22-aerevenadvance-fresh-save-menu.md`: initial menu behavior.
-- `.planning/notes/2026-09-22-aerevenadvance-fresh-save-menu-2.md`: owner observed Continue resuming at the world map, then another save/quit/Continue cycle resuming in the next town. Server revisions and drained local uploads were checked for those fresh-save runs.
-- `.planning/debug/resolved/restored-save-not-materialized.md`: corrected restored-save snapshot/prefetch path, verified isolated source import, independently read backup, fresh restore, exact ROM/save materialization, clean exit and Continue menu across two launches. The owner accepted the restored Continue-menu criterion; restored in-game entry was not observed.
-- `.planning/debug/resolved/restored-save-materialization-handoff-20260924.md`: historical source identities and cautions. Its paused state is superseded by the resolved debug record; do not restart completed imports or obsolete manual setup.
-
-These records establish fixture availability and previous evidence, not an automatic pass for a new recovery run. Revalidate the actual local bytes, selected backup/restore and production journey. The self-authored `spike/testrom/savetest.gba` remains useful for SRAM/flush probes; its current implementation resets its counter on startup, so it cannot prove restoring AerevenAdvance's Continue state.
+Records of earlier runs with this fixture are kept in the private planning repository. They establish availability, not an automatic pass: revalidate the actual local bytes, selected backup/restore and production journey. The self-authored `spike/testrom/savetest.gba` remains useful for SRAM/flush probes; its current implementation resets its counter on startup, so it cannot prove restoring a Continue state.
 
 ### Repeatable local recovery preparation
 
-On this configured Mac, the ignored mode-700 `playstead-mac/.local/run-recovery.sh` is the one-command entry point. It reuses the fixture registry and ignored signing configuration, refreshes a stale restore, prepares trust and the disposable owner when needed, and enables the already authorized exact-request approval. The original temporary launcher remains usable during this execution; the ignored local copy survives temporary-directory cleanup.
+On a configured machine, the ignored mode-700 `playstead-mac/.local/run-recovery.sh` is the one-command entry point. It reuses the fixture registry and ignored signing configuration, refreshes a stale restore, prepares trust and the disposable owner when needed, and enables the already authorized exact-request approval. The original temporary launcher remains usable during this execution; the ignored local copy survives temporary-directory cleanup.
 
 Once the local registry exists, `scripts/ci/prepare-recovery-fixture.py` revalidates the registered originals and published backup identities, then invokes the production retained-restore command into a newly generated isolated target. It records the new correlated handoff and exact Compose project privately in the registry. When replacing a prior registered target, it first validates the private handoff and verified receipt, preserves a compact receipt history, then calls the production cleanup command for that exact target. If the old handoff is missing while its recorded Docker resources remain, preparation fails closed instead of starting another stack. It does not reimport the ROM or mutate canonical/personal stacks. Restore output remains in a private log until success; public output is reduced to stage/outcome. A retained receipt older than the coordinator's freshness window requires this preparation again.
 
@@ -36,9 +31,9 @@ The owner authorized automated setup for disposable isolated recovery tests. Pre
 
 See `RECOVERY-TEST-OWNER.md` and `RECOVERY-BROWSER-TRUST.md` for the implemented contracts. Interactive OS authorization or genuinely missing external input may still require the owner; first establish the specific missing capability using existing automation.
 
-## Lesson from the Phase 06 execution
+## Before asking for a fixture or a login
 
-The runner selected a synthetic QA restore, and the executor incorrectly treated its lack of playable content as proof that the owner had not supplied a fixture. It also initially asked for personal login despite the owner's authorization to prepare disposable test identity. Before any prerequisite question, consult this guide, the local registry, supported setup tools, and the resolved evidence. Record actual missing capabilities only after those checks.
+Consult this guide, the local registry, the supported setup tools and the recorded evidence first. A synthetic QA restore with no playable content does not show that no fixture was supplied. Record actual missing capabilities only after those checks.
 
 Match fixture members using the production protocol: the single-file importer emits the frozen role `primary`. A test-only `rom` role wrongly reports this existing game as missing. Type-check changed XCTest helpers before the full clean build; Swift parsing alone does not catch missing arguments or imports.
 
@@ -55,7 +50,7 @@ oracle gate and its current capability limit.
 
 The aliases `gb-mbc1-8k`, `gbc-mbc5-32k`, and `gbc-mbc3-rtc` identify only the
 tracked self-authored fixtures generated by
-`.planning/spikes/001-bios-free-gameplay/build_fixture.py`. Their registry
+`playstead-mac/scripts/fixtures/gb-gbc/build_fixture.py`. Their registry
 pins each ROM digest and mapper/save declaration. The packaged continuity
 runner imports through the existing private Mac CI fixture task, then uses
 separate source and target profiles against one disposable live-server

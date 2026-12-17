@@ -150,8 +150,8 @@ The first proof is one excellent Mac-to-server experience. The long-term vision 
 | [Phoenix file uploads documentation](https://hexdocs.pm/phoenix/file_uploads.html) | Conventional HTTP versus LiveView upload boundary | HIGH |
 | [Apple Game Controller](https://developer.apple.com/documentation/gamecontroller) | Native controller integration boundary | HIGH |
 | [Apple notarization documentation](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) | Direct-distribution notarization requirement | HIGH |
-| [Technical risks discovery](.planning/discovery/TECHNICAL-RISKS.md) | Content identity, transfers, object-storage port, save and archive-security requirements | MEDIUM (synthesis; sources ledger therein) |
-| [Web and client architecture discovery](.planning/discovery/WEB-AND-CLIENT-ARCHITECTURE.md) | API-first/LiveView/native-client boundaries and delivery order | MEDIUM (synthesis; sources ledger therein) |
+| Technical risks discovery (private planning) | Content identity, transfers, object-storage port, save and archive-security requirements | MEDIUM (synthesis; sources ledger therein) |
+| Web and client architecture discovery (private planning) | API-first/LiveView/native-client boundaries and delivery order | MEDIUM (synthesis; sources ledger therein) |
 
 ## Research Gaps and Required Spikes
 
@@ -200,3 +200,10 @@ Do not make direct repo edits outside a GSD workflow unless the user explicitly 
 > Profile not yet configured. Run `$gsd-profile-user` to generate your developer profile.
 > This section is managed by `generate-claude-profile` -- do not edit manually.
 <!-- GSD:profile-end -->
+
+## This repository is public
+
+- `.planning/` is a nested **private** repository (`sh scripts/planning.sh mount`). Never add it to this repo, never `git add -f` it. `commit_docs` stays `false`; save planning at workflow checkpoints with `sh scripts/planning.sh sync`.
+- Nothing about the owner's library or machine goes in tracked files: no home paths, names, team or device IDs, personal game titles, or run evidence. Put it in `.planning/`.
+- `sh scripts/planning-gate.sh` runs the planning checks that CI cannot. Run it with the full local gate.
+- Enable the guard hooks once per clone: `git config core.hooksPath .githooks`.

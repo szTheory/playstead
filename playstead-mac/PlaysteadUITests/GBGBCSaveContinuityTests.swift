@@ -285,11 +285,11 @@ final class GBGBCSaveContinuityTests: XCTestCase {
 
     private func runFreshProfileGameReadback(fixtureName: String) throws {
         guard FileManager.default.isReadableFile(atPath: oracleToolsRoot.appendingPathComponent(
-            ".planning/spikes/002-persistent-battery-saves/oracle_command.py").path) else {
+            "playstead-mac/scripts/fixtures/gb-gbc/oracle_command.py").path) else {
             return XCTFail("gb-save-e2e=oracle-generator-missing")
         }
         guard FileManager.default.isReadableFile(atPath: oracleToolsRoot.appendingPathComponent(
-            ".planning/spikes/001-bios-free-gameplay/verify_pixels.py").path) else {
+            "playstead-mac/scripts/fixtures/gb-gbc/verify_pixels.py").path) else {
             return XCTFail("gb-save-e2e=pixel-verifier-missing")
         }
         guard let fixtureSpec = GBFixtureSpec.named(fixtureName) else {
@@ -934,7 +934,7 @@ final class GBGBCSaveContinuityTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: oracle.path), "gb-save-e2e=oracle-label-collision")
         oracleFiles.append(contentsOf: [oracle, before, after])
 
-        let generator = oracleToolsRoot.appendingPathComponent(".planning/spikes/002-persistent-battery-saves/oracle_command.py")
+        let generator = oracleToolsRoot.appendingPathComponent("playstead-mac/scripts/fixtures/gb-gbc/oracle_command.py")
         var arguments = [generator.path, fixture, label]
         if observeOnly { arguments.append("--observe-only") }
         let command = try runPython(arguments: arguments).trimmingCharacters(in: .whitespacesAndNewlines)
@@ -960,7 +960,7 @@ final class GBGBCSaveContinuityTests: XCTestCase {
     }
 
     private func verifyOraclePixels(fixture: String, system: String, label: String, before: Int, after: Int) throws -> [String: String] {
-        let verifier = oracleToolsRoot.appendingPathComponent(".planning/spikes/001-bios-free-gameplay/verify_pixels.py")
+        let verifier = oracleToolsRoot.appendingPathComponent("playstead-mac/scripts/fixtures/gb-gbc/verify_pixels.py")
         let screenshotRoot = oracleToolsRoot.appendingPathComponent("playstead-mac/.local/gb-gbc-spike/\(fixture)/screenshots")
         let beforeResult = try runPython(arguments: [verifier.path, screenshotRoot.appendingPathComponent("\(label)-before.png").path, system, String(before)])
         let afterResult = try runPython(arguments: [verifier.path, screenshotRoot.appendingPathComponent("\(label)-after.png").path, system, String(after)])

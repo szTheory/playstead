@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A fail-closed guard on .planning/.../03-BIOS-PIN.json: a digest pinned
+# A fail-closed guard on playstead-mac/pins/bios-pin.json: a digest pinned
 # without at least two independent citable sources is a silent wrong trust
 # anchor (T-03-11-01). This guard fails closed below two provenance
 # entries, on any non-hex/wrong-length digest, and when the pin file is
@@ -14,7 +14,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MAC_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
 REPO_ROOT="$(cd "${MAC_ROOT}/.." && pwd)"
-PIN_FILE="${REPO_ROOT}/.planning/phases/03-mac-offline-play-vertical-slice/03-BIOS-PIN.json"
+PIN_FILE="${REPO_ROOT}/playstead-mac/pins/bios-pin.json"
 
 WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/playstead-bios-pin.XXXXXX")"
 trap 'rm -rf "$WORK_DIR"' EXIT

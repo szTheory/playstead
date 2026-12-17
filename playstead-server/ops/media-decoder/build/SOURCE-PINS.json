@@ -2,7 +2,7 @@
   "schema_version": 1,
   "runtime_base": {
     "image": "cgr.dev/chainguard/wolfi-base",
-    "digest": "sha256:256c88bb066424045021090932d50be93c8e3f2ce3586707702a401b146f3e43"
+    "digest": "sha256:349d1adbd25aa286f696c7b98fecf82e61949dffb6bc10f408958125ef678464"
   },
   "wolfi_repository": {
     "url": "https://packages.wolfi.dev/os",

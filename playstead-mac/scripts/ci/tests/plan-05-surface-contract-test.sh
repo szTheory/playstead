@@ -29,7 +29,10 @@ install_adapter = app_root[app_root.find("func installAdapter() async -> Bool {"
 docs = (root / "docs/ACCESSIBILITY.md").read_text()
 runner = (root / "scripts/ci/run-mac-verification.sh").read_text()
 navigation_tests = (root / "PlaysteadTests/ControllerTests/ControllerNavigationTests.swift").read_text()
-plan = (root.parent / ".planning/phases/03.5-mac-verification-automation/03.5-05-PLAN.md").read_text()
+# The plan lives in the private planning checkout; without it (CI) only the
+# source-level coverage checks run.
+plan_path = root.parent / ".planning/phases/03.5-mac-verification-automation/03.5-05-PLAN.md"
+plan = plan_path.read_text() if (root.parent / ".planning/PROJECT.md").is_file() else None
 
 routes = {
     "playstead.surface.library": shell,
@@ -189,7 +192,7 @@ def check_granular_coverage(test_source):
         if missing:
             raise AssertionError(f"{match.group(1)} lost acceptance coverage: {missing}")
     for name in granular_coverage:
-        if name not in plan and "PlaysteadUITests/SurfaceAccessibilityTests</automated>" not in plan:
+        if plan is not None and name not in plan and "PlaysteadUITests/SurfaceAccessibilityTests</automated>" not in plan:
             raise AssertionError(f"Plan 05 verification does not select granular test: {name}")
     broad_tests = (
         "testLibrarySidebarUsesIndependentFocusAndLiveAudit",

@@ -1,4 +1,4 @@
-FROM cgr.dev/chainguard/wolfi-base@sha256:256c88bb066424045021090932d50be93c8e3f2ce3586707702a401b146f3e43
+FROM cgr.dev/chainguard/wolfi-base@sha256:349d1adbd25aa286f696c7b98fecf82e61949dffb6bc10f408958125ef678464
 
 COPY build/generated/packages /tmp/decoder-repo
 COPY build/generated/SOURCE-PINS.json /usr/share/licenses/media-decoder/SOURCE-PINS.json

@@ -46,24 +46,20 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
 
-      # Cheap, dependency-free guard (no toolchain needed): every phase
-      # UAT file's Summary footer must agree with its own body, or this
-      # fails closed before any real work starts (plan 03-14). Runs from
-      # the repo root, not `playstead-server` (this job's default
-      # working-directory) — the UAT files it checks live under
-      # `.planning/`, one level up.
-      - name: UAT tally footers match their own bodies
+      # Fails closed if planning files or a real home path are ever tracked.
+      - name: Public tree holds no planning files or home paths
         working-directory: .
-        run: bash scripts/check-uat-tally.sh
+        run: sh scripts/check-public-tree.sh --index
 
-      - name: Phase 04.7 summary coverage is classifiable
+      # Unit tests only. The checks over the private planning documents run
+      # locally through `scripts/planning-gate.sh`.
+      - name: Summary coverage checker tests
         working-directory: .
         run: |
           set -euo pipefail
           coverage_output="$(python3 -m unittest discover -s scripts/tests -p 'test_phase_summary_coverage.py' -v 2>&1)"
           printf '%s\n' "$coverage_output"
           printf '%s\n' "$coverage_output" | grep -Eq '^Ran [1-9][0-9]* tests?'
-          python3 scripts/check-phase-summary-coverage.py --root .planning/phases/04.7-optional-game-artwork-and-metadata-sync
 
       - name: Server workflow contract (must discover tests)
         working-directory: .
@@ -234,7 +230,7 @@ jobs:
         working-directory: playstead-mac
         run: |
           umask 077
-          python3 ../.planning/spikes/001-bios-free-gameplay/build_fixture.py --out .build/ci/gb-gbc-fixtures
+          python3 scripts/fixtures/gb-gbc/build_fixture.py --out .build/ci/gb-gbc-fixtures
           for fixture in gb-mbc1-8k gbc-mbc5-32k gbc-mbc3-rtc; do
             mkdir -p ".local/gb-gbc-spike/$fixture/screenshots"
             chmod 700 ".local/gb-gbc-spike/$fixture"

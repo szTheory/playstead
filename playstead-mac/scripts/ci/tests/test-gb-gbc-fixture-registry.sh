@@ -9,7 +9,7 @@ PREPARE_AEREVEN="${MAC_ROOT}/scripts/ci/prepare-aereven-fixture.py"
 temporary_root="$(mktemp -d "${TMPDIR:-/tmp}/playstead-gb-registry.XXXXXX")"
 trap 'rm -rf "$temporary_root"' EXIT
 
-python3 "${REPO_ROOT}/.planning/spikes/001-bios-free-gameplay/build_fixture.py" --out "$temporary_root/generated"
+python3 "${MAC_ROOT}/scripts/fixtures/gb-gbc/build_fixture.py" --out "$temporary_root/generated"
 python3 - "$temporary_root/generated/fixtures.json" "$temporary_root/generated" "$SERVER_TASK" "$PREPARE_AEREVEN" <<'PY'
 import hashlib, importlib.util, json, pathlib, re, sys
 registry, root, task = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).resolve(), pathlib.Path(sys.argv[3]).read_text()
@@ -64,16 +64,15 @@ assert variables["PLAYSTEAD_GB_GBC_SAVE_E2E_PROFILE_ROOT"] == "$(PLAYSTEAD_GB_GB
 workspace = scratch / "clean-checkout"
 mac = workspace / "playstead-mac"
 mac.mkdir(parents=True)
-for directory, filename in (("001-bios-free-gameplay", "build_fixture.py"),
-                            ("001-bios-free-gameplay", "verify_pixels.py"),
-                            ("002-persistent-battery-saves", "oracle_command.py")):
-    relative = pathlib.Path(".planning/spikes") / directory / filename
+tools = pathlib.Path("playstead-mac/scripts/fixtures/gb-gbc")
+for filename in ("build_fixture.py", "verify_pixels.py", "oracle_command.py"):
+    relative = tools / filename
     destination = workspace / relative
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(repo / relative, destination)
 # Loading the real pixel verifier also loads its sibling font/fixture module.
 # A missing transitive input must fail here before the costly native journey.
-verifier_path = workspace / ".planning/spikes/001-bios-free-gameplay/verify_pixels.py"
+verifier_path = workspace / tools / "verify_pixels.py"
 spec = importlib.util.spec_from_file_location("clean_pixel_verifier", verifier_path)
 verifier = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(verifier)
@@ -106,7 +105,7 @@ for row in rows:
     assert stat.S_IMODE((output / "screenshots").stat().st_mode) == 0o700
     assert stat.S_IMODE(pathlib.Path(row["path"]).stat().st_mode) == 0o600
     command = subprocess.check_output(
-        [sys.executable, str(workspace / ".planning/spikes/002-persistent-battery-saves/oracle_command.py"),
+        [sys.executable, str(workspace / tools / "oracle_command.py"),
          fixture, "ci-smoke", "--observe-only"], text=True)
     assert str(output / "ci-smoke-oracle.json") in command
     assert str(output / "screenshots/ci-smoke-before.png") in command

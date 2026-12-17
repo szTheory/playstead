@@ -88,7 +88,7 @@ keychain profile, lifting the notarization deferral recorded on
 2026-08-30. `scripts/build-release.sh`/`scripts/sign-and-notarize.sh` run
 the full notarized path unchanged — nothing about it is simulated or
 stubbed. See
-`.planning/phases/03-mac-offline-play-vertical-slice/03-NOTARIZATION-EVIDENCE.md`
+the private planning repository
 for the verbatim proof (submission id, `Accepted` status, staple
 validation, `spctl` Gatekeeper acceptance, code signature detail, and the
 `RelaunchTests` run against the notarized artifact), and

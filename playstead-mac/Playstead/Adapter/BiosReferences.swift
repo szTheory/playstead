@@ -1,7 +1,7 @@
 import Foundation
 
 /// The production `BiosStore.Reference` set this app actually ships,
-/// mirroring `.planning/phases/03-mac-offline-play-vertical-slice/03-BIOS-PIN.json`
+/// mirroring `playstead-mac/pins/bios-pin.json`
 /// literally — that pin file is the source of truth; these Swift
 /// literals are its transcription, and `BiosProductionReferenceTests`
 /// asserts the two cannot silently diverge.

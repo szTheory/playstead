@@ -24,6 +24,8 @@ cat >"$ROOT/ext.cnf" <<'EOF'
 subjectAltName=DNS:localhost
 extendedKeyUsage=serverAuth
 basicConstraints=CA:FALSE
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid,issuer
 EOF
 openssl x509 -req -in "$ROOT/server.csr" -CA "$ROOT/ca.pem" -CAkey "$ROOT/ca.key" -CAserial "$ROOT/ca.srl" -CAcreateserial -out "$ROOT/server.pem" -days 2 -extfile "$ROOT/ext.cnf" >/dev/null 2>&1
 openssl req -x509 -newkey rsa:2048 -nodes -keyout "$ROOT/other.key" -out "$ROOT/other-ca.pem" -days 2 -subj '/CN=Different Test CA' -addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign,cRLSign' >/dev/null 2>&1
@@ -72,7 +74,9 @@ try:
  with socket.create_connection(("127.0.0.1",int(sys.argv[1])),timeout=3) as raw:
   with c.wrap_socket(raw,server_hostname="localhost") as tls:
    if tls.version() not in ("TLSv1.2","TLSv1.3"): raise SystemExit(1)
-except Exception:
+except Exception as error:
+ # Throwaway test certificates only: safe to report why the handshake failed.
+ print("tls probe:", type(error).__name__, getattr(error,"verify_message",getattr(error,"reason","")), sys.version.split()[0], ssl.OPENSSL_VERSION)
  raise SystemExit(1)
 PY
 

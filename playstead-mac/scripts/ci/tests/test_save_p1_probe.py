@@ -141,6 +141,8 @@ def delete_key(document, dotted_key):
 class SaveP1ProbeReportTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not (REPO_ROOT / ".planning" / "PROJECT.md").is_file():
+            raise unittest.SkipTest("private planning checkout not present; run scripts/planning-gate.sh locally")
         cls.report = load_report()
 
     def test_report_exists_and_parses(self):
