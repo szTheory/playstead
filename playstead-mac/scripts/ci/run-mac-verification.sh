@@ -2501,13 +2501,17 @@ run_contract_self_tests() {
   fi
 
   # The validator itself, against the real artifacts it exists to protect.
-  printf 'contract: phase-3 UAT/roadmap evidence boundaries\n'
-  python3 "${SCRIPT_DIR}/validate-phase-3-uat-evidence.py" \
-    --uat "${REPO_ROOT}/.planning/phases/03-mac-offline-play-vertical-slice/03-UAT.md" \
-    --roadmap "${REPO_ROOT}/.planning/ROADMAP.md" || {
-      printf 'contract failed: phase-3 UAT/roadmap evidence boundaries\n' >&2
-      failed=1
-    }
+  if [ -f "${REPO_ROOT}/.planning/PROJECT.md" ]; then
+    printf 'contract: phase-3 UAT/roadmap evidence boundaries\n'
+    python3 "${SCRIPT_DIR}/validate-phase-3-uat-evidence.py" \
+      --uat "${REPO_ROOT}/.planning/phases/03-mac-offline-play-vertical-slice/03-UAT.md" \
+      --roadmap "${REPO_ROOT}/.planning/ROADMAP.md" || {
+        printf 'contract failed: phase-3 UAT/roadmap evidence boundaries\n' >&2
+        failed=1
+      }
+  else
+    printf 'contract skipped: phase-3 UAT/roadmap evidence (no private planning checkout)\n'
+  fi
 
   [ "$failed" -eq 0 ] || die "one or more static contract guards failed"
   printf 'all static contract guards passed\n'

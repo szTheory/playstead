@@ -20,7 +20,7 @@ This is intentionally not a collection of nested Git repositories. A `playstead-
 5. Integrated delight
 6. Feature breadth
 
-The canonical project definition, requirements, and roadmap live in [`.planning/`](.planning/). Start with [`.planning/PROJECT.md`](.planning/PROJECT.md) and [`.planning/ROADMAP.md`](.planning/ROADMAP.md).
+Planning documents are kept in a separate private repository. The public build and CI do not need them.
 
 ## Content posture
 

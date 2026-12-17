@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+while read -r local_ref local_oid _remote_ref _remote_oid; do
+  [ "$local_ref" = '(delete)' ] && continue
+  sh scripts/check-public-tree.sh --history "$local_oid"
+done

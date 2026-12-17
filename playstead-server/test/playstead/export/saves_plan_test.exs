@@ -64,7 +64,7 @@ defmodule Playstead.Export.SavesPlanTest do
     r1 = revision(recorded_at: ts(0), is_head: false, branch_key: "fork-a")
     r2 = revision(recorded_at: ts(5), is_head: true, branch_key: "fork-b")
 
-    plan_before = SavesPlan.plan([Map.put(r1, :device_name, "Jons-MacBook"), r2])
+    plan_before = SavesPlan.plan([Map.put(r1, :device_name, "Owners-MacBook"), r2])
     plan_after = SavesPlan.plan([Map.put(r1, :device_name, "Studio-Mini"), r2])
 
     assert Enum.map(plan_before.entries, & &1.relative) ==

@@ -6,7 +6,7 @@
 # script for the shipping client.
 #
 # Notarization is DEFERRED for this run per the 2026-08-30 owner decision
-# recorded in `.planning/phases/03-mac-offline-play-vertical-slice/03-ADAPTER-PIN.json`
+# recorded in `playstead-mac/Playstead/Adapter/AdapterPin.json`
 # (`deferred.probe_01_notarized_launch`): no paid Apple Developer Program
 # membership is configured for this Playstead installation, so there is no
 # Developer ID Application certificate and no notarytool credential profile
@@ -162,7 +162,7 @@ else
     exit 1
   fi
   echo "==> PLAYSTEAD_NOTARY_PROFILE is empty — notarization DEFERRED (no paid Apple Developer Program membership)."
-  echo "    This is the recorded, owner-approved posture for this phase; see 03-ADAPTER-PIN.json's"
+  echo "    This is the recorded, owner-approved posture for this phase; see AdapterPin.json's"
   echo "    'deferred' section and 03-01-SUMMARY.md. spctl acceptance for a non-notarized build is"
   echo "    expected to differ from 'source=Notarized Developer ID' until a paid membership is enrolled."
   echo "    The notarization-dependent verification steps above (Developer ID identity check,"

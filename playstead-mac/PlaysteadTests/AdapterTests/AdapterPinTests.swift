@@ -15,7 +15,7 @@ final class AdapterPinTests: XCTestCase {
     /// silently replaced by the wrong error (WINDOWS #86). Unique ids make
     /// that cross-test coupling impossible.
     private func uniqueAssetSetID() -> String { "test-asset-set-\(UUID().uuidString)" }
-    /// Mirrors `.planning/phases/03-mac-offline-play-vertical-slice/03-ADAPTER-PIN.json`
+    /// Mirrors `playstead-mac/Playstead/Adapter/AdapterPin.json`
     /// exactly, so decode-shape assertions don't depend on bundle
     /// resource resolution during the test run.
     private let pinJSON = """

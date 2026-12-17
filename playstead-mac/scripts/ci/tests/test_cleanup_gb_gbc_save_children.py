@@ -56,7 +56,7 @@ class CleanupGBGBCChildrenTests(unittest.TestCase):
             self.assertTrue(CLEANUP.is_exact_launch(command, self.executable, alias.resolve()))
 
     def test_unquoted_executable_with_spaces_matches_actual_ps_command(self):
-        executable = Path("/Users/jon/Library/Application Support/Playstead/emulators/mgba/0.10.5/mGBA.app/Contents/MacOS/mGBA")
+        executable = Path("/Users/owner/Library/Application Support/Playstead/emulators/mgba/0.10.5/mGBA.app/Contents/MacOS/mGBA")
         with tempfile.TemporaryDirectory(prefix="playstead-gb-save-e2e.", dir=tempfile.gettempdir()) as temporary:
             profile = Path(temporary) / "source-profile"
             alias = Path(str(profile).replace("/private/var/", "/var/"))

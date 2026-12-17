@@ -1,9 +1,8 @@
-# Generated web-research response cache; source ledgers are tracked instead.
-.planning/research/.cache/
+# OpenGSD planning lives in a private repo; see scripts/planning.sh.
+/.planning/
 
 # GSD runtime scratch
 .gsd/
-.planning/milestone.lock
 
 # macOS Finder metadata
 .DS_Store

@@ -98,9 +98,9 @@ final class BiosProductionReferenceTests: XCTestCase {
     private static func resolvePinFileURL() throws -> URL {
         var directory = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
         let fm = FileManager.default
-        let relativePath = ".planning/phases/03-mac-offline-play-vertical-slice/03-BIOS-PIN.json"
+        let relativePath = "playstead-mac/pins/bios-pin.json"
         // Walk up from this test file toward the repository root, which
-        // is the ancestor directory that contains `.planning/`.
+        // is the ancestor directory that contains `playstead-mac/`.
         while directory.path != "/" {
             let candidate = directory.appendingPathComponent(relativePath)
             if fm.fileExists(atPath: candidate.path) {
@@ -111,12 +111,12 @@ final class BiosProductionReferenceTests: XCTestCase {
         throw NSError(
             domain: "BiosProductionReferenceTests",
             code: 1,
-            userInfo: [NSLocalizedDescriptionKey: "could not locate 03-BIOS-PIN.json by walking up from #filePath"]
+            userInfo: [NSLocalizedDescriptionKey: "could not locate bios-pin.json by walking up from #filePath"]
         )
     }
 }
 
-/// Decode shape for `03-BIOS-PIN.json`, kept private to this test file —
+/// Decode shape for `bios-pin.json`, kept private to this test file —
 /// this is a test-only mirror of the pin file's JSON shape, not a
 /// production type.
 private struct BiosPinFixture: Decodable {

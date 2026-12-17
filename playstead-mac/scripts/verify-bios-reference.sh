@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Cross-checks a file the operator already legally owns against the pinned
-# BIOS reference (03-BIOS-PIN.json) — exact byte length, then SHA-256.
+# BIOS reference (bios-pin.json) — exact byte length, then SHA-256.
 #
 # This script validates what the operator has and nothing more: it never
 # prints a URL, a mirror, or any hint about where to obtain BIOS content.
@@ -18,7 +18,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MAC_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 REPO_ROOT="$(cd "${MAC_ROOT}/.." && pwd)"
-PIN_FILE="${REPO_ROOT}/.planning/phases/03-mac-offline-play-vertical-slice/03-BIOS-PIN.json"
+PIN_FILE="${REPO_ROOT}/playstead-mac/pins/bios-pin.json"
 
 if [ "$#" -ne 1 ]; then
   printf 'usage: %s <path-to-file>\n' "$0" >&2
