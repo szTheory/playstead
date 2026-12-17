@@ -601,6 +601,9 @@ jobs:
       - name: Check downloaded tested archive and scan manifest
         run: |
           set -euo pipefail
+          # The artifact also carries decoder evidence, so its root is one level
+          # above the release files.
+          mv release-evidence/playstead-release-evidence/* release-evidence/
           test -s release-evidence/playstead-release.tar
           test -s release-evidence/evidence.json
           test -s release-evidence/sbom.cdx.json
